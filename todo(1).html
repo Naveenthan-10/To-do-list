@@ -1,0 +1,57 @@
+
+  TO - DO - LIST  
+
+<style>
+    *{
+        background-color: rgb(80, 147, 147);
+    }
+    h1{
+        background-color: black;
+        color: white;
+        margin: 5px 5px 5px 5px;
+        border: 2px;
+        padding: 4px;
+    }
+</style>
+
+<hr><hr>
+<center>
+    <h1>To-Do-List</h1>
+</center>
+
+<hr><hr>
+<br><br>
+
+<input type="text" id="inputvalue">
+
+<button onclick="update()" style="color: red;">Add</button>
+<hr>
+<ul id="list-container">
+    <li>List items
+        <button onclick="deletelist(event)">Delete</button></li>
+        <hr>   
+</ul>
+
+<script>
+    // select ul list
+    var ul = document.getElementById("list-container")
+    // select inputbox
+    var inputvalue = document.getElementById("inputvalue")
+    // for add list items
+    function update()
+    {
+        var list_item = document.createElement("li")
+        list_item.innerHTML = inputvalue.value + "<button onclick='deletelist(event)'>  Delete</button>" + "<hr>"
+        ul.append(list_item)
+    }
+    // for delete list items
+
+    function deletelist(event)
+    {
+        event.target.parentElement.remove()
+        
+    }
+
+</script> 
+
+ 
